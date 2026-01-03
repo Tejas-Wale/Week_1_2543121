@@ -97,6 +97,7 @@ class Calculator extends Frame implements TextListener,ActionListener{
         setLayout(null);
         setVisible(true);
         setBounds(0,0,500,650);
+        this.setTitle("Calculator");
         this.setBackground(new Color(255, 100, 50));
         textfield();
         btns();
@@ -132,7 +133,7 @@ class Calculator extends Frame implements TextListener,ActionListener{
             tf.setText("-");
             return;
             }
-            
+
             val1=Double.parseDouble(tf. getText());
             operator="-";
             tf.setText("");
