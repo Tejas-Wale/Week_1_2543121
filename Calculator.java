@@ -4,7 +4,7 @@ class Calculator extends Frame implements TextListener,ActionListener{
     double val1=0,val2=0,res=0;
     String operator="";
     boolean flag=true;
-    Button one,two,three,four,five,six,seven,eight,nine,zero,brcl,brcr,mod,AC,div,mul,sub,add,sum,deci;
+    Button one,two,three,four,five,six,seven,eight,nine,zero,sqr,factorial,mod,AC,div,mul,sub,add,sum,deci;
     Button[] numbtns=new Button[10];
     TextField tf;
     
@@ -30,8 +30,8 @@ class Calculator extends Frame implements TextListener,ActionListener{
         three=new Button("3");
         two=new Button("2");
         one=new Button("1");
-        brcl=new Button("(");
-        brcr=new Button(")");
+        sqr=new Button("x²");
+        factorial=new Button("x!");
         mod=new Button("%");
         AC=new Button("AC");
         div=new Button("÷");
@@ -42,8 +42,8 @@ class Calculator extends Frame implements TextListener,ActionListener{
         deci=new Button(".");
         zero=new Button("0");
         
-        brcl.setBounds(50,150,80,70);
-        brcr.setBounds(150,150,80,70);
+        sqr.setBounds(50,150,80,70);
+        factorial.setBounds(150,150,80,70);
         mod.setBounds(250,150,80,70);
         AC.setBounds(350,150,80,70);
         seven.setBounds(50,240,80,70);
@@ -64,7 +64,7 @@ class Calculator extends Frame implements TextListener,ActionListener{
         add.setBounds(350,510,80,70);
         
         Button[] ops = {
-            brcl,brcr, mod,AC,div,deci,mul,add,sub,sum
+            sqr,factorial, mod,AC,div,deci,mul,add,sub,sum
         };
         
         numbtns[0]=zero;
@@ -126,6 +126,13 @@ class Calculator extends Frame implements TextListener,ActionListener{
             tf.setText("");
         }
         if(ae.getSource()==sub){
+            String text = tf.getText();
+
+            if (text.isEmpty()) {
+            tf.setText("-");
+            return;
+            }
+            
             val1=Double.parseDouble(tf. getText());
             operator="-";
             tf.setText("");
@@ -144,6 +151,25 @@ class Calculator extends Frame implements TextListener,ActionListener{
             val1=Double.parseDouble(tf.getText());
             operator="%";
             tf.setText("");
+        }
+        if(ae. getSource()==sqr){
+            double num=Double.parseDouble(tf.getText());
+            double result=num*num;
+            tf.setText(String.valueOf(result));
+            val1=result;
+        }
+        if(ae. getSource()==factorial){
+            int num=Integer.parseInt(tf.getText());
+            if(num<0){
+                tf.setText("Math Error");
+                return;
+            }
+            int fact=1;
+            for(int i=1;i<=num;i++){
+                fact*=i;
+            }
+            tf.setText(String.valueOf(fact));
+            val1=fact;
         }
         if(ae.getSource()==AC){
             tf.setText("");
